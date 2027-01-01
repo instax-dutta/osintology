@@ -1,0 +1,20 @@
+services:
+  osintology:
+    build:
+      context: .
+      args:
+        INSTALL_EXTRA_TOOLS: "0"
+    image: osintology:latest
+    container_name: osintology
+    working_dir: /app
+    environment:
+      # Optional API keys. Leave unset/empty to skip the dependent feature gracefully.
+      HIBP_API_KEY: "${HIBP_API_KEY:-}"
+      SHODAN_API_KEY: "${SHODAN_API_KEY:-}"
+      HUNTER_API_KEY: "${HUNTER_API_KEY:-}"
+      GITHUB_TOKEN: "${GITHUB_TOKEN:-}"
+      EMAILREP_API_KEY: "${EMAILREP_API_KEY:-}"
+    volumes:
+      # Mount the project directory so out/, logs/, results.sqlite, summary.md and report.md land on the host.
+      - .:/app
+    command: ["--target", "target.json", "--config", "config.yaml"]

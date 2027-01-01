@@ -1,0 +1,10 @@
+{
+  "full_name": "Ada Lovelace Example",
+  "known_emails": ["ada.example@example.com"],
+  "known_usernames": ["ada_example"],
+  "known_phones": ["+14155550100"],
+  "known_urls": ["https://example.com/"],
+  "city": "London",
+  "employer": "Analytical Engines Ltd",
+  "dob": "1990-12-10"
+}

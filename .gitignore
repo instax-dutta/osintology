@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+logs/
+results.sqlite
+results.sqlite-wal
+results.sqlite-shm
+summary.md
+report.md
+avatars.txt
+target.json
+.env

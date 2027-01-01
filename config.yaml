@@ -1,0 +1,124 @@
+# OSINT framework configuration.
+# Every value here is optional: built-in defaults are merged with this file.
+# API keys are OPTIONAL placeholders. Leave blank / keep placeholder text to skip the
+# dependent feature gracefully. Environment variables override these values:
+#   HIBP_API_KEY, SHODAN_API_KEY, HUNTER_API_KEY, GITHUB_TOKEN, EMAILREP_API_KEY
+
+rate_limit:
+  requests_per_second: 1.0        # global limiter across every external call, subprocess, and browser fetch
+
+concurrency: 5                    # max vector modules running at once (asyncio semaphore)
+
+retries:
+  count: 1                        # retry failed/timed-out CLI commands once
+  backoff_seconds: 1.0
+
+timeouts:
+  tool_seconds: 240               # default per-command timeout
+  http_seconds: 20                # curl / requests timeout
+  smtp_seconds: 8                 # SMTP RCPT probe timeout
+
+http:
+  user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  spoof_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  max_download_mb: 25
+
+api_keys:
+  hibp: ""                        # Have I Been Pwned API key (enables HIBP lookup in h8mail)
+  shodan: ""                      # Shodan API key (adds sfp_shodan to SpiderFoot plan)
+  hunter: ""                      # Hunter.io API key (enables Hunter lookup in h8mail)
+  github: ""                      # GitHub token (reserved for future wrappers; kept for compatibility)
+  emailrep: ""                    # EmailRep API key (optional; CLI works without it at lower rate limits)
+
+# CLI command or absolute path for each external tool. Override to use virtualenv / custom installs.
+tools:
+  sherlock: "sherlock"
+  maigret: "maigret"
+  holehe: "holehe"
+  h8mail: "h8mail"
+  theHarvester: "theHarvester"
+  recon-ng: "recon-ng"
+  ghunt: "ghunt"
+  mosint: "mosint"
+  emailrep: "emailrep"
+  phoneinfoga: "phoneinfoga"
+  spiderfoot: "spiderfoot"
+  exiftool: "exiftool"
+  metagoofil: "metagoofil"
+  waybackpy: "waybackpy"
+  trufflehog: "trufflehog"
+  curl: "curl"
+  strings: "strings"
+
+username:
+  maigret_timeout_seconds: 20
+  max_hits: 60
+
+profile_enrichment:
+  enabled: true
+  fallback_http: true             # fall back to plain requests when Playwright cannot launch
+  max_hits: 60
+  timeout_seconds: 25
+  wait_until: "domcontentloaded"
+
+smtp_verify:
+  enabled: true
+  port: 25
+  probe_catch_all: true
+  from_domain: ""                 # e.g. "example.com"; blank derives a sender domain from the email domain
+
+email_tools:
+  holehe: true
+  h8mail: true
+  emailrep: true
+
+google_dorks:
+  enabled: true
+  results_per_query: 8
+  sleep_seconds: 1.0
+
+domain:
+  use_google: true                # infer domains from name + employer via googlesearch-python
+  use_recon_ng: true
+  max_domains: 3
+  sources: "google,bing,duckduckgo"
+  harvester_limit: 100
+
+ghunt:
+  enabled: true
+
+sites:
+  download: true
+  max_urls: 25
+  wayback_enabled: true
+  trufflehog_enabled: true
+
+breach:
+  mosint_enabled: true
+  spiderfoot_enabled: true
+  spiderfoot_timeout_seconds: 600
+  spiderfoot_modules:
+    - sfp_accounts
+    - sfp_social
+    - sfp_whois
+    - sfp_dnsresolve
+    - sfp_shodan
+    - sfp_email
+
+documents:
+  enabled: true
+  max_domains: 3
+  metagoofil_limit: 25
+  metagoofil_files: 10
+  max_docs: 20
+  max_pages: 40
+  max_file_mb: 25
+
+reverse_image:
+  enabled: true
+  engines:
+    - google_lens
+    - yandex
+  max_avatars: 5
+  max_results: 10
+  timeout_seconds: 30
