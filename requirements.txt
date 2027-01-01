@@ -7,4 +7,4 @@ googlesearch-python==1.2.4
 playwright==1.49.0
 waybackpy==3.0.6
 emailrep==0.0.5
-pytest==8.3.4
+pytest==9.0.3
